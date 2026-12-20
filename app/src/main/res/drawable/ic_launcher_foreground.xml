@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original AceDrive mark: an "A" formed by a road narrowing to the horizon inside a gauge arc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M30.7,71.5 A27,27 0 1 1 77.3,71.5"
+        android:strokeColor="#C8CCD4"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#F2F3F5"
+        android:pathData="M54,34 L71,74 L62.5,74 L54,52 L45.5,74 L37,74 Z" />
+    <path
+        android:fillColor="#E10600"
+        android:pathData="M54,60 L57.2,68 L50.8,68 Z" />
+</vector>

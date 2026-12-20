@@ -1,0 +1,77 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests, debug APK, release bundle
+        id: gradle
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace --continue \
+            :core:domain:test :app:assembleDebug :app:bundleRelease 2>&1 | tee build.log
+
+      - name: Upload APK and AAB
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acedrive-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/bundle/release/*.aab
+
+      - name: Publish rolling "latest" pre-release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk AceDrive-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab AceDrive-release-unsigned.aab
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest AceDrive-debug.apk AceDrive-release-unsigned.aab \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" \
+            --notes "Automated build of $GITHUB_SHA. The APK is a debug build for sideloading; the AAB is unsigned."
+
+      # Build results are pushed to the ci-results branch so they can be read with plain git.
+      - name: Publish build log
+        if: always()
+        run: |
+          mkdir -p ci-out
+          echo "${{ steps.gradle.outcome }}" > ci-out/status.txt
+          echo "$GITHUB_SHA" > ci-out/sha.txt
+          if [ -f build.log ]; then
+            grep -nE "^e: |^w: .*deprecat|error:|FAILED|What went wrong|BUILD (SUCCESSFUL|FAILED)|Unresolved|Could not" build.log | head -300 > ci-out/errors.txt || true
+            tail -n 250 build.log > ci-out/tail.txt
+          fi
+          find . -path "*/build/test-results/*.xml" -exec grep -l "<failure" {} \; > ci-out/failed-tests.txt || true
+          cd ci-out
+          git init -q -b ci-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "CI results for $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-results
