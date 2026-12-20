@@ -75,13 +75,13 @@ fun DashboardScreen(
     val requestLocation = { permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION) }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
+        // Sized from the available height so the gauge never pushes its caption off screen.
+        val gaugeSize = (maxHeight - 250.dp).coerceIn(140.dp, 420.dp)
         if (maxWidth >= 720.dp) {
             Row(
                 modifier = Modifier.fillMaxSize().padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                // Sized from the available height so the gauge never pushes its caption off screen.
-                val gaugeSize = (maxHeight - 250.dp).coerceIn(140.dp, 420.dp)
                 SpeedCard(state, requestLocation, gaugeSize, Modifier.weight(1.1f).fillMaxHeight())
                 Column(
                     modifier = Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
