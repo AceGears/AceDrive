@@ -1,0 +1,250 @@
+> Task :feature:applibrary:bundleLibRuntimeToDirRelease
+> Task :feature:settings:kspReleaseKotlin FROM-CACHE
+> Task :feature:settings:compileReleaseKotlin FROM-CACHE
+> Task :feature:settings:javaPreCompileRelease FROM-CACHE
+> Task :feature:settings:compileReleaseJavaWithJavac FROM-CACHE
+> Task :feature:settings:transformReleaseClassesWithAsm FROM-CACHE
+> Task :feature:settings:bundleLibRuntimeToDirRelease
+> Task :core:designsystem:bundleLibRuntimeToDirRelease
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :feature:applibrary:bundleLibCompileToJarRelease
+> Task :feature:settings:bundleLibCompileToJarRelease
+> Task :core:data:bundleLibRuntimeToJarRelease
+> Task :feature:applibrary:bundleLibRuntimeToJarRelease
+> Task :feature:settings:bundleLibRuntimeToJarRelease
+> Task :core:data:mergeReleaseShaders
+> Task :core:data:compileReleaseShaders NO-SOURCE
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseAssets
+> Task :core:designsystem:mergeReleaseShaders
+> Task :core:designsystem:compileReleaseShaders NO-SOURCE
+> Task :core:designsystem:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:mergeReleaseAssets
+> Task :feature:applibrary:mergeReleaseShaders
+> Task :feature:applibrary:compileReleaseShaders NO-SOURCE
+> Task :feature:applibrary:generateReleaseAssets UP-TO-DATE
+> Task :feature:applibrary:mergeReleaseAssets
+> Task :feature:dashboard:mergeReleaseShaders
+> Task :feature:dashboard:compileReleaseShaders NO-SOURCE
+> Task :feature:dashboard:generateReleaseAssets UP-TO-DATE
+> Task :feature:dashboard:mergeReleaseAssets
+> Task :feature:settings:mergeReleaseShaders
+> Task :feature:settings:compileReleaseShaders NO-SOURCE
+> Task :feature:settings:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseAssets
+> Task :core:data:processReleaseJavaRes
+> Task :core:designsystem:processReleaseJavaRes
+> Task :feature:applibrary:processReleaseJavaRes
+> Task :feature:settings:processReleaseJavaRes
+> Task :core:data:mergeReleaseJniLibFolders
+> Task :core:data:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:data:copyReleaseJniLibsProjectOnly
+> Task :core:designsystem:mergeReleaseJniLibFolders
+> Task :core:designsystem:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:designsystem:copyReleaseJniLibsProjectOnly
+> Task :feature:applibrary:mergeReleaseJniLibFolders
+> Task :feature:applibrary:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:applibrary:copyReleaseJniLibsProjectOnly
+> Task :feature:dashboard:mergeReleaseJniLibFolders
+> Task :feature:dashboard:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:dashboard:copyReleaseJniLibsProjectOnly
+> Task :feature:settings:mergeReleaseJniLibFolders
+> Task :feature:settings:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:settings:copyReleaseJniLibsProjectOnly
+> Task :core:data:prepareReleaseArtProfile
+> Task :core:designsystem:prepareReleaseArtProfile
+> Task :feature:applibrary:prepareReleaseArtProfile
+> Task :feature:dashboard:prepareReleaseArtProfile
+> Task :feature:settings:prepareReleaseArtProfile
+> Task :core:data:createFullJarRelease
+> Task :core:data:extractProguardFiles
+> Task :app:validateSigningDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:checkReleaseAarMetadata
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
+> Task :app:bundleReleaseResources FROM-CACHE
+> Task :core:data:generateReleaseLintModel
+> Task :core:data:prepareLintJarForPublish
+> Task :core:designsystem:createFullJarRelease
+> Task :core:designsystem:extractProguardFiles
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:checkReleaseDuplicateClasses
+> Task :core:designsystem:generateReleaseLintModel
+> Task :core:designsystem:prepareLintJarForPublish
+> Task :feature:applibrary:createFullJarRelease
+> Task :feature:applibrary:extractProguardFiles
+> Task :app:buildKotlinToolingMetadata
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :feature:applibrary:generateReleaseLintModel
+> Task :feature:applibrary:prepareLintJarForPublish
+> Task :feature:dashboard:extractProguardFiles
+> Task :feature:dashboard:prepareLintJarForPublish
+> Task :feature:settings:createFullJarRelease
+> Task :feature:settings:extractProguardFiles
+> Task :feature:settings:generateReleaseLintModel
+> Task :feature:settings:prepareLintJarForPublish
+> Task :core:data:stripReleaseDebugSymbols NO-SOURCE
+> Task :core:data:copyReleaseJniLibsProjectAndLocalJars
+> Task :core:data:extractDeepLinksForAarRelease FROM-CACHE
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :core:data:extractReleaseAnnotations FROM-CACHE
+> Task :core:data:mergeReleaseGeneratedProguardFiles
+> Task :app:mergeReleaseShaders
+> Task :core:data:mergeReleaseConsumerProguardFiles
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :app:writeReleaseAppMetadata
+> Task :app:mergeReleaseArtProfile
+> Task :core:data:mergeReleaseJavaResource
+> Task :core:data:syncReleaseLibJars FROM-CACHE
+> Task :core:data:bundleReleaseLocalLintAar
+> Task :feature:dashboard:stripReleaseDebugSymbols NO-SOURCE
+> Task :feature:dashboard:copyReleaseJniLibsProjectAndLocalJars
+> Task :feature:dashboard:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:applibrary:stripReleaseDebugSymbols NO-SOURCE
+> Task :feature:applibrary:copyReleaseJniLibsProjectAndLocalJars
+> Task :feature:applibrary:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:applibrary:extractReleaseAnnotations FROM-CACHE
+> Task :feature:applibrary:mergeReleaseGeneratedProguardFiles
+> Task :feature:applibrary:mergeReleaseConsumerProguardFiles
+> Task :app:collectReleaseDependencies
+> Task :feature:applibrary:mergeReleaseJavaResource
+> Task :app:configureReleaseDependencies
+> Task :feature:applibrary:syncReleaseLibJars FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :feature:applibrary:bundleReleaseLocalLintAar
+> Task :app:extractProguardFiles
+> Task :feature:settings:stripReleaseDebugSymbols NO-SOURCE
+> Task :feature:settings:copyReleaseJniLibsProjectAndLocalJars
+> Task :core:designsystem:stripReleaseDebugSymbols NO-SOURCE
+> Task :feature:settings:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:designsystem:copyReleaseJniLibsProjectAndLocalJars
+> Task :core:designsystem:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:settings:extractReleaseAnnotations FROM-CACHE
+> Task :feature:settings:mergeReleaseGeneratedProguardFiles
+> Task :feature:settings:mergeReleaseConsumerProguardFiles
+> Task :core:designsystem:extractReleaseAnnotations FROM-CACHE
+> Task :core:designsystem:mergeReleaseGeneratedProguardFiles
+> Task :core:designsystem:mergeReleaseConsumerProguardFiles
+> Task :feature:settings:mergeReleaseJavaResource
+> Task :feature:settings:syncReleaseLibJars FROM-CACHE
+> Task :core:designsystem:mergeReleaseJavaResource
+> Task :core:designsystem:syncReleaseLibJars FROM-CACHE
+> Task :feature:settings:bundleReleaseLocalLintAar
+> Task :core:designsystem:bundleReleaseLocalLintAar
+> Task :core:data:lintVitalAnalyzeRelease FROM-CACHE
+> Task :core:designsystem:lintVitalAnalyzeRelease FROM-CACHE
+> Task :core:data:writeReleaseLintModelMetadata
+> Task :core:designsystem:writeReleaseLintModelMetadata
+> Task :feature:dashboard:writeReleaseLintModelMetadata
+> Task :feature:applibrary:writeReleaseLintModelMetadata
+> Task :feature:applibrary:lintVitalAnalyzeRelease FROM-CACHE
+> Task :feature:settings:lintVitalAnalyzeRelease FROM-CACHE
+> Task :feature:settings:writeReleaseLintModelMetadata
+> Task :core:data:generateReleaseLintVitalModel
+> Task :core:designsystem:generateReleaseLintVitalModel
+> Task :feature:applibrary:generateReleaseLintVitalModel
+> Task :feature:settings:generateReleaseLintVitalModel
+> Task :app:parseReleaseIntegrityConfig FROM-CACHE
+> Task :feature:dashboard:kspReleaseKotlin
+> Task :feature:dashboard:kspDebugKotlin
+> Task :feature:dashboard:compileDebugKotlin
+> Task :feature:dashboard:compileReleaseKotlin
+> Task :feature:dashboard:compileDebugJavaWithJavac
+> Task :feature:dashboard:processDebugJavaRes
+> Task :feature:dashboard:transformDebugClassesWithAsm
+> Task :feature:dashboard:compileReleaseJavaWithJavac
+> Task :feature:dashboard:bundleLibCompileToJarDebug
+> Task :feature:dashboard:bundleLibRuntimeToJarDebug
+> Task :feature:dashboard:bundleLibRuntimeToDirDebug
+> Task :feature:dashboard:transformReleaseClassesWithAsm
+> Task :feature:dashboard:bundleLibRuntimeToDirRelease
+> Task :feature:dashboard:bundleLibCompileToJarRelease
+> Task :feature:dashboard:bundleLibRuntimeToJarRelease
+> Task :feature:dashboard:processReleaseJavaRes
+> Task :feature:dashboard:createFullJarRelease
+> Task :feature:dashboard:generateReleaseLintModel
+> Task :feature:dashboard:extractReleaseAnnotations
+> Task :feature:dashboard:mergeReleaseGeneratedProguardFiles
+> Task :feature:dashboard:mergeReleaseConsumerProguardFiles
+> Task :feature:dashboard:mergeReleaseJavaResource
+> Task :feature:dashboard:syncReleaseLibJars
+> Task :feature:dashboard:bundleReleaseLocalLintAar
+> Task :app:mergeLibDexDebug
+> Task :feature:dashboard:generateReleaseLintVitalModel
+> Task :app:kspDebugKotlin
+> Task :app:kspReleaseKotlin
+> Task :app:compileDebugKotlin
+> Task :app:compileReleaseKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug
+> Task :app:processDebugJavaRes
+> Task :app:transformDebugClassesWithAsm
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:hiltAggregateDepsRelease FROM-CACHE
+> Task :app:mergeProjectDexDebug
+> Task :app:hiltJavaCompileRelease
+> Task :app:processReleaseJavaRes
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:mergeReleaseJavaResource
+> Task :feature:dashboard:lintVitalAnalyzeRelease
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:mergeDexRelease
+> Task :app:buildReleasePreBundle
+> Task :app:compileReleaseArtProfile
+> Task :app:packageReleaseBundle
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gradle-1797737572453.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/AceDrive/AceDrive/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 8s
+393 actionable tasks: 223 executed, 170 from cache
