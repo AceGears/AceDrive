@@ -189,17 +189,21 @@ private fun StatusCard(state: DashboardUiState, modifier: Modifier) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.weight(1f)) {
                 AceLabel("Mode")
-                val (title, color) = when (state.drivingState) {
-                    DrivingState.PARKED -> "Parked" to p.positive
-                    DrivingState.DRIVING -> "Driving" to p.warning
-                    DrivingState.UNKNOWN -> "Unknown" to p.warning
+                // Standing still but not yet long enough to count as parked.
+                val stopped = state.drivingState == DrivingState.DRIVING && (state.speed ?: 99f) < 3f
+                val (title, color) = when {
+                    state.drivingState == DrivingState.PARKED -> "Parked" to p.positive
+                    stopped -> "Stopped" to p.warning
+                    state.drivingState == DrivingState.DRIVING -> "Driving" to p.warning
+                    else -> "Unknown" to p.warning
                 }
                 Text(title, style = MaterialTheme.typography.headlineSmall, color = color)
                 Text(
-                    when (state.drivingState) {
-                        DrivingState.PARKED -> "All features available"
-                        DrivingState.DRIVING -> "Video, games and browsers are locked"
-                        DrivingState.UNKNOWN -> "Movement can't be confirmed, so driving limits apply"
+                    when {
+                        state.drivingState == DrivingState.PARKED -> "All features available"
+                        stopped -> "Parked features unlock after 20 seconds at a standstill"
+                        state.drivingState == DrivingState.DRIVING -> "Video, games and browsers are locked"
+                        else -> "Movement can't be confirmed, so driving limits apply"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = p.textSecondary,

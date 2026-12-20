@@ -112,7 +112,7 @@ private fun SafetyBanner(drivingState: DrivingState) {
     Box(Modifier.fillMaxWidth().background(p.warning.copy(alpha = 0.16f)).padding(horizontal = 16.dp, vertical = 6.dp)) {
         Text(
             text = if (drivingState == DrivingState.DRIVING) {
-                "Driving mode: video, games, browsers and background effects are off."
+                "Driving limits are on: video, games, browsers and background effects are off."
             } else {
                 "Movement can't be confirmed, so driving limits apply."
             },
